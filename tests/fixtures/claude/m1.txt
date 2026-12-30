@@ -1,0 +1,30 @@
+
+ ▐▛███▛█   Claude Code v2.1.358
+▝▜██████▀  Haiku 5.5 · Claude Plan
+ ▝▝   ▝▝   ~\AppData\Local\Temp\claude\s\000000000000\scratchpad\answer\tmp-claude-prompts\fold…
+
+  [✻] 5 left · Share Claude Code and earn $10 in usage credits · /passes
+
+❯ Call AskUserQuestion once with exactly one question, multiSelect true: Which fruits? Options
+  Apple, Pear, Plum.
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask · Fruits
+
+  Which fruits?
+  ❯ 1. [ ] Apple
+           Apple fruit
+    2. [ ] Pear
+           Pear fruit
+    3. [ ] Plum
+           Plum fruit
+    4. [ ] Type something else
+       Submit
+
+  ↑/↓ to navigate · space to toggle · esc to cancel

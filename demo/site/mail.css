@@ -1,0 +1,56 @@
+#mail { width: min(900px, 96vw); height: min(860px, 94vh); max-height: none; padding: 0; background: var(--wall); color: var(--text); border: 4px solid var(--deep); box-shadow: 0 0 0 4px var(--edge); }
+#mail[open] { display: flex; flex-direction: column; }
+#mail::backdrop { background: rgb(10 6 14 / .7); }
+#mail header { display: flex; align-items: center; gap: 8px; }
+#mail h2 { margin-right: auto; font-size: 28px; }
+#mail .key { min-height: 44px; }
+#mail .key[aria-pressed=true] { background: var(--pick); color: var(--bright); }
+#mail .soft, #mail time { font-size: 18px; color: var(--soft); }
+#mail p:empty { display: none; }
+#mail b { font-weight: 400; color: var(--bright); }
+.mail-top { display: grid; gap: 8px; padding: 10px 14px 12px; border-bottom: 4px solid var(--deep); }
+.mail-switch { display: flex; flex-wrap: wrap; gap: 6px; }
+.mail-said, .mail-unsure { color: var(--waiting); }
+.mail-people p { overflow-wrap: anywhere; }
+.mail-people[open] { max-height: 26vh; overflow-y: auto; }
+.mail-long { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.mail-asks { flex: none; display: grid; gap: 10px; }
+.mail-asks:empty { display: none; }
+.mail-ask { padding: 10px 12px 12px; background: var(--waiting); color: var(--ink); display: grid; gap: 6px; overflow-wrap: anywhere; }
+#mail .mail-ask .soft, #mail .mail-ask b { color: var(--ink); }
+#mail h3 { margin: 0; font-size: 22px; font-weight: 400; color: var(--bright); overflow-wrap: anywhere; }
+#mail .mail-ask h3 { color: var(--ink); }
+.mail-ask .key { color: var(--bright); }
+.mail-line { padding-left: 10px; border-left: 4px solid var(--ink); }
+.mail-thread { flex: none; background: var(--wall); }
+#mail .mail-thread > header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 3px solid var(--deep); }
+.mail-faces { display: flex; }
+.mail-face { width: 48px; height: auto; image-rendering: pixelated; }
+.mail-face + .mail-face { margin-left: -14px; }
+.mail-state { color: var(--waiting); }
+.mail-letters { max-height: 46vh; overflow-y: auto; scrollbar-color: var(--edge) var(--deep); }
+.mail-letters .mail-one + .mail-one { border-top: 3px solid var(--deep); }
+.mail-say { display: flex; gap: 8px; padding: 8px 12px 12px; }
+.mail-say textarea { flex: 1; min-width: 0; min-height: 44px; padding: 7px 10px 8px; border: 3px solid var(--edge); border-radius: 0; background: var(--deep); color: inherit; font: 16px/1.45 "Segoe UI", system-ui, sans-serif; resize: vertical; }
+.mail-say textarea:focus { outline: none; border-color: var(--bright); }
+.mail-say textarea::placeholder { color: var(--soft); opacity: 1; }
+.need-mail { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 10px 3px; background: var(--waiting); color: var(--ink); box-shadow: inset 0 -3px #d99a2b; text-align: left; }
+.need-mail[hidden] { display: none; }
+.need-mail:hover { background: var(--bright); }
+.need-mail:focus-visible { outline-color: var(--text); outline-offset: 2px; }
+.need-mail b { flex: none; font-size: 22px; font-weight: 400; }
+.need-mail span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mail-list { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; background: var(--ink); scrollbar-color: var(--edge) var(--deep); }
+.mail-one { flex: none; padding: 8px 12px 10px; background: var(--wall); overflow-wrap: anywhere; }
+.mail-one.notice { border-left: 4px solid var(--waiting); }
+.mail-one.yours { border-left: 4px solid var(--bright); }
+.mail-who time { float: right; margin-left: 12px; }
+.mail-text { margin: 4px 0; white-space: pre-wrap; }
+.mail-list code { padding: 8px 12px; background: var(--deep); font: inherit; overflow-wrap: anywhere; }
+@media (max-width: 800px) { #mail { width: 100vw; max-width: none; height: 100dvh; border: 0; }
+  #mail .mail-thread > header { grid-template-columns: auto 1fr; }
+  #mail .mail-thread > header > .key { grid-column: 1 / -1; }
+  .mail-letters { max-height: none; }
+  aside > header > .need-mail { grid-column: 1 / -1; min-height: 44px; }
+}
+@media (max-width: 420px) { #zoom button { padding: 0 7px; } }

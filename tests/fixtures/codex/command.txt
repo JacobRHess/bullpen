@@ -1,0 +1,30 @@
+  /model - choose what model and reasoning effort to use
+  /review - review any changes and find issues
+
+
+› Create a file hello.txt containing the word hi, in this folder, with one shell command. Ask for approval to run it
+  outside the sandbox.
+
+
+• I’ll run one PowerShell command outside the sandbox to create hello.txt containing hi in the current folder.
+
+    ▸ Running Set-Content -LiteralPath 'C:\Users\Owner\AppData\Local\Temp\claude\s\000000000000\scratchpad\answer\tmp-co
+
+
+  Would you like to run the following command?
+
+  Environment: local
+
+  Reason: May I run this single shell command outside the sandbox to create hello.txt containing hi?
+
+  $ Set-Content -LiteralPath
+  'C:\Users\Owner\AppData\Local\Temp\claude\s\000000000000\scratchpad\answer\tmp-codex\work-a\hello.txt' -Value 'hi'
+  -NoNewline
+
+
+› 1. Yes, proceed (y)
+  2. Yes, and don't ask again for commands that start with `Set-Content -LiteralPath "C:\\Users\\Owner\\AppData\\Local\
+     \Temp\\claude\\s\\000000000000\\scratchpad\\answer\\tmp-codex\\work-a\\hello.txt" -Value hi -NoNewline` (p)
+  3. No, and tell Codex what to do differently (esc)
+
+  Press enter to confirm or esc to cancel

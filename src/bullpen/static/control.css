@@ -1,0 +1,48 @@
+.control > .trouble { padding: 0 14px 10px; }
+.control > .trouble:empty { display: none; }
+.control .only { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 0 14px 12px; color: var(--soft); }
+.runs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; padding: 0 12px 12px; }
+.run, .control .history { padding: 10px 14px 14px; background: var(--ink); overflow-wrap: anywhere; }
+#graphs .run header { position: static; display: block; padding: 0; border: 0; background: none; }
+#graphs .run h4 { margin: 14px 0 4px; color: var(--bright); }
+.run .waits { color: var(--waiting); }
+.run .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 9px 0; border-top: 3px solid var(--deep); }
+.run .entry > :nth-child(n + 3) { grid-column: 1 / -1; }
+.run b, .control .history b { font-weight: 400; }
+.run .told b { margin-right: 10px; font-size: 22px; }
+.run small { display: block; }
+.run .state { color: var(--soft); }
+.run .state::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: var(--edge); }
+.run .is-on .state { color: var(--working); }
+.run .is-on .state::before { background: var(--working); }
+.run :is(.is-failed, .is-starting, .is-stopping, .is-unknown) .state { color: var(--waiting); }
+.run :is(.is-failed, .is-starting, .is-stopping, .is-unknown) .state::before { background: var(--waiting); }
+.run .acts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: start; gap: 6px; max-width: 250px; }
+.run .key:disabled { opacity: .45; cursor: default; }
+.run .said, .run .ask { padding: 6px 10px 8px; background: var(--wall); border-left: 4px solid var(--working); }
+.run .said.bad, .run .ask { border-color: var(--waiting); }
+.run .ask .key { margin: 8px 8px 0 0; }
+.run .sure { background: #571f30; box-shadow: inset 0 3px #b5505f, inset 0 -3px #2b0f18; }
+.run .sure:hover { background: #8e3a48; }
+.run details { margin-top: 12px; }
+.run summary { min-height: 44px; padding: 10px 0; border-top: 3px solid var(--deep); font-size: 22px; cursor: pointer; }
+.run details p { margin-bottom: 8px; }
+.hire .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hire :is(select, textarea) { width: 100%; min-height: 44px; padding: 4px 8px; border: 3px solid var(--deep); border-radius: 0; background: var(--wall); color: inherit; font: inherit; }
+.hire textarea { display: block; margin: 8px 0 4px; resize: vertical; }
+.hire .key { margin: 8px 0; }
+.control .history { margin: 0 12px 12px; }
+.control .history p { padding: 6px 0 6px 10px; border-left: 4px solid var(--edge); margin-top: 8px; }
+.control .history .done { margin: 8px 0 0; padding: 6px 0 6px 10px; border-color: var(--working); }
+.control .history :is(.failed, .unsure, .doing) { border-color: var(--waiting); }
+.control .history small { display: block; }
+.graphs-past .ranges { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 12px; }
+@media (max-width: 800px) {
+  .runs { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
+  /* Each computer says its load in one line there, and the buttons are what the phone is for. */
+  #graphs.runs-shown .computers { display: none; }
+}
+@media (max-width: 520px) {
+  .run .entry { grid-template-columns: minmax(0, 1fr); }
+  .run .acts { justify-content: flex-start; max-width: none; }
+}

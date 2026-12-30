@@ -1,0 +1,20 @@
+❯ Read q.json, then call AskUserQuestion with exactly that input.
+
+  Read 1 file
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask · Shop pictures
+
+  │ Drawing pictures on the shop computer is built, but its graphics chip reset twice today (10:27 and 10:56, says its log)
+  │ when pictures and a chat ran on it at the same time. One reset killed a chat reply. How should the shop take picture
+  │ jobs?
+  ❯ 1. Take turns (Recommended)
+       Build a gate so pictures and chats never run at once: a picture waits while a chat is replying, and a chat waits for the
+       current picture. Then switch it on.
+    2. Switch on now
+       Use it right away and accept that a chat and a picture at the same moment can reset it.
+    3. Keep it off
+       Leave it for chats only.
+    4. Type something else
+
+  ↑/↓ to navigate · enter to select · esc to cancel

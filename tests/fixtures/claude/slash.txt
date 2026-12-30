@@ -1,0 +1,30 @@
+
+● Answered Claude's questions:
+  ⎿  · Which fruits? → fig 21
+
+● You answered "fig 21," which isn't one of the three options (Apple, Pear, Plum). I can't tell
+  whether that's a fruit, a code, or a typo, so I haven't acted on it. What did you mean?
+
+✻ Sautéed for 3s · done 12:46 AM
+
+❯ Call AskUserQuestion once with exactly one question, multiSelect true: Which nuts? Options
+  Almond, Cashew.
+
+● Answered Claude's questions:
+  ⎿  · Which nuts? → Cashew
+
+● You picked Cashew for "Which nuts?"
+
+✻ Churned for 1s · done 12:46 AM
+
+❯ C:/Program Files/GitCall AskUserQuestion once with two questions, both multiSelect: Which pets?
+  Cat, Dog. Which days? Mon, Tue.
+
+  ❯ /model                                  Switch model (currently Haiku 5.5)
+    /auto-mode-setup                        Teach auto mode about your environment
+    /claude-security:threat-model           (Claude Security plugin) Claude Security plugin:
+                                            create or update a repository's threat model, or chec…
+────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ /mod
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏸ manual mode on

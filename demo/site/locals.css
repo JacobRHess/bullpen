@@ -1,0 +1,94 @@
+#locals { width: min(1180px, 100vw - 48px); height: min(860px, 100dvh - 40px); max-width: none; max-height: none; padding: 0; flex-direction: column; background: var(--wall); color: var(--text); border: 4px solid var(--deep); outline: 3px solid var(--edge); overflow: hidden; }
+#locals[open] { display: flex; }
+#locals::backdrop { background: rgba(11, 8, 16, .6); }
+#locals > header { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #1f2d4a; }
+#locals h2 { flex: 1; font-size: 30px; line-height: 1; color: var(--bright); }
+#locals h3 { font-size: 23px; color: var(--bright); overflow-wrap: anywhere; }
+#locals small, #locals .off { font-size: 18px; color: var(--soft); }
+#locals .key { min-height: 44px; }
+#locals .key:disabled { opacity: .5; cursor: default; }
+#locals .main { background: #34507d; box-shadow: inset 0 3px #7ba7d0, inset 0 -3px #1f2d4a; }
+#locals .trouble { padding: 8px 14px 10px; background: #7a2f3a; overflow-wrap: anywhere; }
+#locals .trouble:empty, #locals .note:empty, #locals .cost:empty { display: none; }
+#locals .back { display: none; }
+#locals .both { flex: 1; min-height: 0; display: grid; grid-template-columns: 320px minmax(0, 1fr); }
+#locals .models { overflow-y: auto; padding: 10px; border-right: 4px solid var(--deep); scrollbar-color: var(--edge) var(--deep); }
+#locals .models h3 { margin: 14px 0 6px; }
+#locals .models .off { padding: 4px 8px; overflow-wrap: anywhere; }
+#locals .pick { display: grid; gap: 1px; width: 100%; min-height: 44px; padding: 6px 10px 8px; border-left: 4px solid var(--edge); overflow-wrap: anywhere; }
+#locals .pick + .pick { margin-top: 4px; }
+#locals .pick b { font-weight: 400; font-size: 21px; }
+#locals .pick:hover { background: var(--lift); }
+#locals .pick[aria-current=true] { background: #1f2d4a; border-color: #7ba7d0; }
+#locals .earlier-chat { margin-left: 14px; width: calc(100% - 14px); }
+#locals .table-row { border-color: var(--waiting); }
+#locals .pane { min-width: 0; min-height: 0; display: flex; }
+#locals .pane > * { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; }
+#locals .pane:empty::before { content: "Pick a model to talk to, or start a table talk."; margin: auto; padding: 20px; color: var(--soft); }
+#locals .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#locals .top > div { flex: 1; min-width: 200px; display: grid; }
+#locals .locals-log { position: relative; flex: 1; min-height: 90px; overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px 10px 0; scrollbar-color: var(--edge) var(--deep); }
+#locals article { max-width: 78ch; padding: 8px 12px 10px; background: var(--lift); border-left: 4px solid var(--edge); }
+#locals article + article { margin-top: 10px; }
+#locals article.mine { margin-left: auto; width: fit-content; background: #1f2d4a; border-color: #4f78ad; }
+#locals article.going { border-color: var(--working); }
+#locals article b { font-weight: 400; color: var(--bright); }
+#locals article strong { font-weight: 400; color: #fff; }
+#locals article code { font: 15px Consolas, monospace; color: #b4d6e8; }
+#locals article .body, #locals details p { white-space: pre-wrap; overflow-wrap: anywhere; }
+#locals article small { display: block; margin-top: 6px; }
+#locals details { margin-bottom: 6px; }
+#locals summary { min-height: 32px; padding: 4px 0; color: var(--soft); cursor: pointer; }
+#locals .thought p { max-height: 240px; overflow-y: auto; padding-left: 10px; border-left: 4px solid var(--edge); color: var(--soft); }
+#locals .note { color: var(--waiting); overflow-wrap: anywhere; }
+#locals .before { color: var(--soft); overflow-wrap: anywhere; }
+#locals .before.load { padding-left: 10px; border-left: 4px solid var(--waiting); color: var(--text); }
+#locals .options, #locals .keys, #locals .given, #locals .seats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#locals .given:empty { display: none; }
+#locals .say { display: flex; align-items: stretch; gap: 8px; }
+#locals .say textarea { flex: 1; min-width: 0; }
+#locals :is(textarea, select, input:not([type])) { padding: 6px 10px 8px; border: 3px solid var(--deep); border-radius: 0; background: var(--ink); color: inherit; font: inherit; }
+#locals select { min-height: 44px; max-width: 100%; }
+#locals textarea { width: 100%; resize: vertical; }
+#locals textarea::placeholder { color: var(--soft); opacity: 1; }
+#locals input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: #7ba7d0; }
+#locals .tick { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+#locals .role { display: grid; gap: 8px; padding: 10px 12px 12px; background: var(--ink); }
+#locals .role input { width: 100%; }
+#locals .table-form { flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: stretch; gap: 10px; scrollbar-color: var(--edge) var(--deep); }
+#locals .table-form > * { flex: none; }
+#locals .table-form > .main { align-self: flex-start; }
+#locals fieldset { margin: 0 0 8px; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 14px; }
+#locals legend { padding: 0 0 4px; color: var(--soft); }
+#locals .sitters .tick { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; align-content: start; row-gap: 2px; padding: 4px 0 6px; overflow-wrap: anywhere; }
+#locals .sitters .tick small { grid-column: 2; }
+#locals .plan-lines { display: grid; gap: 4px; padding-left: 10px; border-left: 4px solid var(--waiting); overflow-wrap: anywhere; }
+#locals .talk-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+#locals .topic-line { font-size: 23px; color: var(--bright); overflow-wrap: anywhere; max-height: 5em; overflow-y: auto; }
+#locals .state { color: var(--working); overflow-wrap: anywhere; }
+#locals .state.asks { padding: 6px 10px 8px; background: var(--waiting); color: var(--ink); }
+#locals .seat.speaks { box-shadow: inset 0 3px var(--working), inset 0 -3px var(--ink); }
+#locals .summary { display: grid; gap: 8px; max-height: 42%; overflow-y: auto; flex: none; }
+#locals .summary:empty { display: none; }
+#locals .summary section { padding: 6px 12px 10px; background: var(--lift); border-left: 6px solid var(--edge); }
+#locals .summary .open { border-color: var(--waiting); }
+#locals .summary ul { padding-left: 18px; list-style: square; }
+#table-strip { position: absolute; z-index: 1; bottom: 68px; left: 12px; right: 12px; margin-inline: auto; width: fit-content; max-width: calc(100% - 24px); display: flex; align-items: center; gap: 8px; padding-left: 12px; background: #1f2d4a; border: 3px solid var(--deep); }
+#table-strip span { min-width: 0; padding: 8px 4px 8px 0; overflow: hidden; text-overflow: ellipsis; }
+#table-strip .key { flex: none; min-height: 44px; }
+#table-strip.soon { background: var(--waiting); color: var(--ink); }
+#table-strip.soon .key { color: var(--text); }
+@media (max-width: 800px) {
+  #locals { width: 100vw; height: 100dvh; border: 0; outline: 0; }
+  #locals .both { grid-template-columns: minmax(0, 1fr); }
+  #locals .models { border: 0; }
+  #locals:not(.inside) .pane, #locals.inside .models { display: none; }
+  #locals.inside .back { display: block; }
+  #locals.inside h2 { display: none; }
+  #locals.inside > header { justify-content: space-between; }
+  #locals .pane > * { padding: 8px 10px; gap: 7px; }
+  #locals .top > div { flex-basis: 100%; }
+  #locals .options select { flex: 1 1 140px; }
+  #table-strip { position: static; margin: 0; width: auto; max-width: none; border-width: 0 0 4px; }
+}
+#locals .role { max-height: 60%; overflow-y: auto; }

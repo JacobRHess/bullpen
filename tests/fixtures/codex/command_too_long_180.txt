@@ -1,0 +1,30 @@
+
+  Would you like to run the following command?
+
+  Environment: local
+
+  Reason: May I run this PowerShell command outside the sandbox?
+
+  $ echo 1
+  echo 2
+  echo 3
+  echo 4
+  echo 5
+  echo 6
+  echo 7
+  echo 8
+  echo 9
+  echo 10
+  echo 11
+  echo 12
+  echo 13
+  echo 14
+  echo 15
+  echo 16
+  echo 17
+  echo 18
+  [… 51 lines] ctrl+a view all
+› 1. Yes, proceed (y)
+  2. Yes, and don't ask again for commands that start with `echo 1` (p)
+  3. No, and tell Codex what to do differently (esc)
+  Press enter to confirm or esc to cancel

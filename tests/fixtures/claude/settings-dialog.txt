@@ -1,0 +1,40 @@
+
+ ▐▛███▛█   Claude Code v2.1.358
+▝▜██████▀  Haiku 5.5 · Claude Plan
+ ▝▝   ▝▝   ~\AppData\Local\Temp\claude\s\000000000000\scratchpad\answer\tmp-claude-prompts\fold-a
+
+  Dream even bigger with Opus 5.6 and Sonnet 5.6. /model to switch
+  1 more notice hidden (ctrl+o to expand)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Make auto mode your default permission mode?
+
+  Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and
+  prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.
+
+  ❯ Yes, set auto mode as my default permission mode
+    No, keep bypass permissions
+
+  enter to confirm · esc to decline

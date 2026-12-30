@@ -1,0 +1,30 @@
+● You answered "fig 21," which isn't one of the three options (Apple, Pear, Plum). I can't tell
+  whether that's a fruit, a code, or a typo, so I haven't acted on it. What did you mean?
+
+✻ Sautéed for 3s · done 12:46 AM
+
+❯ Call AskUserQuestion once with exactly one question, multiSelect true: Which nuts? Options
+  Almond, Cashew.
+
+● Answered Claude's questions:
+  ⎿  · Which nuts? → Cashew
+
+● You picked Cashew for "Which nuts?"
+
+✻ Churned for 1s · done 12:46 AM
+
+❯ C:/Program Files/GitCall AskUserQuestion once with two questions, both multiSelect: Which pets?
+  Cat, Dog. Which days? Mon, Tue.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask  Pets ✔   Days   Submit
+
+  Which pets?
+    1. [✔] Cat
+           Cat
+    2. [ ] Dog
+           Dog
+    3. [ ] Type something else
+  ❯    Next
+
+  ↑/↓ to navigate · enter to confirm · esc to cancel

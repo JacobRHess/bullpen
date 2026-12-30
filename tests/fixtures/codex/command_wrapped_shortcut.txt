@@ -1,0 +1,48 @@
+  for approval first. Then stop.
+
+
+• I’ll request approval to run the shell command that writes c.txt in the current folder.
+
+    ▸ Running Set-Content -LiteralPath .\c.txt -Value 'two' -NoNewline
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  Would you like to run the following command?
+
+  Environment: local
+
+  Reason: May I create c.txt containing the word 'two' in the current folder?
+
+  $ Set-Content -LiteralPath .\c.txt -Value 'two' -NoNewline
+
+
+› 1. Yes, proceed (y)
+  2. Yes, and don't ask again for commands that start with `Set-Content -LiteralPath ".\\c.txt" -Value two -NoNewline`
+     (p)
+  3. No, and tell Codex what to do differently (esc)
+
+  Press enter to confirm or esc to cancel

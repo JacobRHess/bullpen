@@ -1,0 +1,38 @@
+#graphs { width: min(1240px, 96vw); max-height: 94vh; padding: 0; overflow-y: auto; background: var(--wall); color: var(--text); border: 4px solid var(--deep); box-shadow: 0 0 0 4px var(--edge); scrollbar-color: var(--edge) var(--deep); }
+#graphs::backdrop { background: rgb(10 6 14 / .7); }
+#graphs header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--wall); }
+#graphs h2 { margin-right: auto; font-size: 28px; }
+#graphs h3 { font-size: 24px; }
+#graphs h4 { margin: 0; font-size: 22px; font-weight: 400; }
+#graphs .key { min-height: 44px; }
+#graphs .key[aria-pressed=true] { background: var(--pick); color: var(--bright); }
+#graphs small { font-size: 18px; color: var(--soft); }
+#graphs .off { color: var(--waiting); }
+#graphs > .trouble { padding: 10px 12px; }
+#graphs > .trouble:empty { display: none; }
+.computers, .plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; }
+.plots { padding-top: 0; }
+.computer { padding: 10px 14px 14px; background: var(--ink); border-top: 4px solid var(--line); }
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+.figures b { display: block; font-size: 40px; font-weight: 400; line-height: 1; }
+.figures .bar { margin: 5px 0; }
+.figures .bar i { width: 0; background: var(--line); }
+.figures small { display: block; min-height: 1.1em; }
+.plot { min-width: 0; padding: 10px 12px 6px; background: var(--ink); }
+.plot svg { width: 100%; height: 210px; margin-top: 6px; overflow: hidden; touch-action: pan-y; }
+.plot text { fill: var(--soft); font-size: 18px; }
+.plot path { fill: none; stroke-width: 2; }
+.plot .rule { stroke: var(--lift); }
+.plot .foot { stroke: var(--edge); }
+.plot .cross { stroke: var(--soft); }
+.plot rect { stroke: var(--ink); stroke-width: 2; }
+.lines { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0 14px 10px; }
+.stroke { display: inline-block; width: 16px; height: 4px; margin-right: 8px; background: var(--line); vertical-align: middle; }
+#graphs .tip { position: fixed; z-index: 2; padding: 6px 10px 8px; background: var(--wall); border: 3px solid var(--deep); box-shadow: inset 0 0 0 2px var(--edge); pointer-events: none; white-space: nowrap; }
+#graphs .tip b { margin-right: 8px; font-weight: 400; }
+#graphs .stale { opacity: .5; }
+@media (max-width: 800px) {
+  #graphs { width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; }
+  .computers, .plots { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) { .figures { grid-template-columns: 1fr 1fr; } }

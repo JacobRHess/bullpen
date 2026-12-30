@@ -1,0 +1,16 @@
+#map { position: absolute; inset: 0; overflow: hidden; background: #17213a; }
+#map canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#map .ribbon { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; pointer-events: none; }
+#map .ribbon .key { min-height: 44px; pointer-events: auto; }
+#map .caption { min-width: 0; max-width: 100%; padding: 6px 10px 7px; background: var(--ink); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#map .steps { position: absolute; left: 12px; bottom: 12px; display: flex; }
+#map .steps .key { min-width: 44px; height: 44px; margin-right: -3px; padding: 0 12px; display: grid; place-items: center; }
+#map .steps svg { width: 18px; height: 18px; }
+body.mapping #office, body.mapping #zoom { visibility: hidden; }
+body.mapping #release { z-index: 1; }
+@media (max-width: 800px) {
+  body.mapping main { flex-basis: 58%; }
+  body.mapping.thinking main { flex-basis: 45%; }
+  #map .ribbon { left: 8px; right: 8px; top: 8px; }
+  #map .steps { left: 8px; bottom: 8px; }
+}

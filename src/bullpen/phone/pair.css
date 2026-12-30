@@ -1,0 +1,15 @@
+@font-face { font-family: VT323; src: url(./VT323.ttf); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #1e1626; color: #efe3d0; font: 22px/1.25 VT323, monospace; }
+main { width: min(100%, 420px); padding: 24px 20px; }
+img { display: block; image-rendering: pixelated; }
+h1 { margin: 12px 0; font-size: 36px; font-weight: 400; }
+p { margin: 0 0 18px; }
+#home { padding: 10px 12px; background: #1f2d4a; border-left: 6px solid #7ba7d0; }
+[hidden] { display: none; }
+label { display: block; margin-bottom: 6px; }
+input, button { width: 100%; min-height: 56px; border: 3px solid #0f0a14; border-radius: 0; font: inherit; }
+input { padding: 0 12px; background: #2f2438; color: #fffaf0; font-size: 32px; letter-spacing: 3px; }
+button { margin-top: 10px; background: #34507d; color: #fffaf0; }
+button:disabled { opacity: .6; }
+#said { min-height: 28px; margin-top: 10px; color: #ffd166; }

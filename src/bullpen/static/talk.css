@@ -1,0 +1,97 @@
+/* The conversation in the brain view, and the message box under it. */
+.talk { flex: none; min-height: 0; display: flex; flex-direction: column; background: var(--ink); }
+#brain[data-tab=chat] .talk { flex: 1 1 0; }
+#brain:not([data-tab=chat]) :is(.talk-log, .talk .to-latest) { display: none; }
+#brain:not([data-tab=chat]) .talk { border-top: 4px solid var(--deep); }
+#brain:has(.talk-ask) .tab.to-chat { color: var(--waiting); }
+#brain:has(.talk-ask) .tab.to-chat::after { content: " !"; }
+.talk > :not(.talk-log, .to-latest) { flex: none; margin-inline: 12px; }
+.talk-log { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-anchor: none; padding: 14px 12px 6px; background: var(--wall); border-bottom: 4px solid var(--deep); overscroll-behavior: contain; scrollbar-color: var(--edge) var(--deep); }
+.talk-log { display: flex; flex-direction: column; }
+.talk-log > * { flex: none; }
+.talk-log > :first-child { margin-top: auto; }
+.talk-log > .empty { padding: 0; }
+.talk-message { margin-bottom: 12px; }
+.talk-message .body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.talk-you { width: fit-content; max-width: 85%; margin-left: auto; padding: 5px 10px 8px; background: #1f2d4a; border-right: 4px solid #4f78ad; }
+.talk-it { width: fit-content; max-width: 92%; padding: 7px 12px 9px; background: var(--lift); border-left: 4px solid var(--edge); }
+.talk-stand + .talk-it { margin-top: 8px; }
+.talk-it.going { border-left-color: var(--working); }
+.talk-who { display: flex; justify-content: space-between; gap: 12px; color: var(--soft); font-size: 18px; }
+.talk-who i { font-style: normal; color: var(--working); }
+.talk-stand { margin-top: 4px; color: var(--soft); font-size: 18px; overflow-wrap: anywhere; }
+.talk-you + .talk-stand { text-align: right; }
+.talk-you .cut { max-height: 9em; overflow: hidden; }
+.talk-you .talk-act { min-height: 32px; margin: 4px 0 0; }
+.talk-did { align-self: flex-start; max-width: 100%; margin: -4px 0 8px; padding: 4px 0 4px 10px; border-left: 4px solid var(--lift); color: var(--soft); font-size: 18px; overflow-wrap: anywhere; }
+.talk-did:hover { color: var(--text); border-color: var(--edge); }
+.talk-did.some-failed { border-color: #c0505a; }
+.talk-live { margin-bottom: 12px; color: var(--working); }
+.talk-live::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 9px; vertical-align: 2px; background: currentColor; animation: blink 1.2s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .talk-live::before { animation: none; } }
+.talk-stand.bad, .talk-trouble { color: #f2a3a0; }
+.talk-ask { margin: 0 0 12px; padding: 8px 10px 10px; border: 3px solid var(--waiting); background: var(--deep); }
+.talk-ask pre { max-height: 220px; margin: 6px 0 8px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.45 Consolas, monospace; }
+.talk-unread { margin-bottom: 8px; color: var(--waiting); }
+.talk-ask .key:disabled { background: var(--ink); box-shadow: none; color: var(--soft); cursor: not-allowed; }
+.talk-ask-keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.talk-ask-keys .key { min-height: 44px; min-width: 110px; text-align: center; }
+.talk-note { margin-bottom: 10px; color: var(--waiting); font-size: 18px; overflow-wrap: anywhere; }
+.talk-note.calm { color: var(--soft); }
+.talk-urgent:has(> :not([hidden])) { padding-top: 10px; }
+.talk-urgent .key { width: 100%; }
+.talk :is(.reply, .onward) { min-height: 44px; text-align: center; }
+.talk .reply, .talk[data-state=waiting][data-way=none] a.onward { background: var(--waiting); color: var(--ink); box-shadow: inset 0 -3px #d99a2b; }
+.talk > .talk-found { margin-top: 10px; border: 3px solid var(--edge); background: var(--deep); }
+.talk-found summary { min-height: 44px; padding: 8px 10px; cursor: pointer; color: var(--bright); }
+.talk-found-list { max-height: 38vh; overflow-y: auto; padding: 0 10px; }
+.talk-find { padding: 8px 0 10px; border-top: 2px solid var(--lift); overflow-wrap: anywhere; }
+.talk-find small { color: var(--soft); font-size: 17px; }
+.talk-find .body { margin-top: 4px; white-space: pre-wrap; }
+.talk-change summary { min-height: 36px; padding: 4px 0; }
+.talk-change pre { max-height: 300px; overflow: auto; padding: 8px; background: var(--ink); font: 14px/1.45 Consolas, monospace; }
+.talk-found .talk-act { min-height: 32px; }
+.talk-found > .key { min-height: 44px; margin: 6px 10px 10px; }
+.talk-line { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.talk-line > div { min-width: 0; }
+.talk .halt { flex: none; min-height: 40px; margin-top: 8px; }
+.talk .halt:not(:hover) { background: #571f30; }
+.talk > .talk-act { align-self: flex-start; min-height: 40px; margin-left: 12px; }
+.talk-windows { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; color: var(--soft); font-size: 18px; }
+.talk-windows p { flex: 1 0 100%; }
+.talk-windows .key { min-height: 44px; color: var(--text); font-size: 20px; }
+.talk-windows .key[aria-pressed=true] { background: var(--pick); color: var(--bright); }
+.talk-windows .key[aria-pressed=true]::before { content: "\2713  "; }
+.talk-act { margin-left: 8px; padding: 0 2px; color: var(--bright); text-decoration: underline; text-underline-offset: 3px; }
+.talk > .onward { display: grid; align-items: center; margin-top: 8px; }
+.talk > a.onward { text-decoration: none; }
+.row { grid-template-columns: 18px minmax(0, 1fr) auto; }
+.row small { grid-column: 3; grid-row: 1; align-self: start; margin-top: 2px; padding: 0 6px 1px; background: var(--pick); color: var(--bright); font-size: 17px; white-space: nowrap; }
+.row small.answer { background: #fffaf0; color: #1d3d2f; }
+.row small.job { background: #1d3d2f; color: #8fe0a8; }
+.row small.bad { background: #571f30; color: #f2a3a0; }
+.row small:empty { display: none; }
+.talk-to { padding-top: 8px; color: var(--soft); font-size: 18px; overflow-wrap: anywhere; }
+.talk-to b { color: var(--text); font-weight: 400; }
+.talk-hint { margin-top: 2px; color: var(--soft); font-size: 18px; overflow-wrap: anywhere; }
+.talk-hint.stop { padding-top: 8px; color: var(--waiting); font-size: 20px; }
+.talk-to:empty, .talk-hint:empty, .talk-trouble:empty, .talk-foot:not(:has(:not(:empty))) { display: none; }
+.talk select { min-height: 40px; margin-top: 6px; padding: 4px 8px; border: 3px solid var(--deep); border-radius: 0; background: var(--lift); color: inherit; font: inherit; }
+.talk-form { display: flex; align-items: flex-end; gap: 6px; padding-top: 10px; }
+.talk-form.stacked { flex-direction: column; align-items: stretch; }
+.talk-form textarea { flex: 1 1 auto; min-width: 0; min-height: 44px; max-height: 180px; padding: 7px 10px 8px; border: 3px solid var(--edge); border-radius: 0; background: var(--deep); color: inherit; font: 16px/1.45 "Segoe UI", system-ui, sans-serif; resize: none; scrollbar-color: var(--edge) var(--deep); }
+.talk-form textarea:focus { outline: none; border-color: var(--bright); }
+.talk-form textarea::placeholder { color: var(--soft); opacity: 1; }
+.talk-form textarea:disabled { border-color: var(--lift); background: var(--ink); min-height: 40px; height: 40px !important; cursor: not-allowed; }
+.talk-form .key { min-height: 44px; min-width: 72px; text-align: center; background: #34507d; box-shadow: inset 0 3px #7ba7d0, inset 0 -3px #1f2d4a; }
+.talk-form .key:hover { background: #41639a; }
+.talk-form .key:disabled { min-height: 40px; background: var(--lift); box-shadow: none; color: var(--soft); cursor: not-allowed; }
+.talk-trouble { margin-top: 6px; overflow-wrap: anywhere; }
+.talk-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; color: var(--soft); font-size: 17px; }
+.talk-count { flex: none; }
+.talk-count.over { color: #f2a3a0; }
+.talk::after { content: ""; flex: none; height: 10px; }
+/* While an agent is open the column is its conversation. What the office had to say stays. */
+body.thinking aside { overflow: hidden; }
+body.thinking aside > header:not(:has(#desk-note:not([hidden]))), body.thinking aside > header > :not(#desk-note) { display: none !important; }
+body.thinking #desk-note { margin: 0; }

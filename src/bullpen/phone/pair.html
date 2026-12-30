@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Bullpen</title>
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="stylesheet" href="./pair.css">
+</head>
+<body>
+<main>
+  <img src="./icon.png" alt="" width="96" height="96">
+  <h1>Bullpen</h1>
+  <p id="home">First put this on your Home Screen: tap Share, then "Add to Home Screen". Open it from there and type the code in that one.</p>
+  <form>
+    <label for="code">Code from your PC</label>
+    <input id="code" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="1234 5678">
+    <button>Let me in</button>
+    <p id="said" role="status"></p>
+  </form>
+  <p>On your PC, open Bullpen, then "On your phone", and press "Show a code".</p>
+</main>
+<script type="module" src="./pair.js"></script>
+</body>
+</html>

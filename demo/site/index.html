@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bullpen</title>
+<meta name="claude:search" content="A pixel-art office seen from above, where every AI agent is a character at its own desk. Each tool has a department, a blackboard lists the projects, and subagents are a swarm of small creatures that burst out of a nest. Agents type when working, raise a hand when they need you and sleep at the desk after a long idle. Click one to read what it was told, thought and ran, or pick it up and throw it. This demo has made-up staff.">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./talk.css">
+<link rel="stylesheet" href="./council.css">
+<link rel="stylesheet" href="./map.css">
+<link rel="stylesheet" href="./graphs.css">
+<link rel="stylesheet" href="./control.css">
+<link rel="stylesheet" href="./mail.css">
+<link rel="stylesheet" href="./wall.css">
+<link rel="stylesheet" href="./locals.css">
+<link rel="stylesheet" href="./phone.css">
+</head>
+<body>
+<main>
+  <canvas id="office" role="img" aria-label="Pixel-art office. The staff list has the same information."></canvas>
+  <div id="zoom" role="group" aria-label="Zoom">
+    <button class="key" id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 3h7v3h-7z"/></svg></button>
+    <button class="key" id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 3h7v3h-7zM3 1h3v7h-3z"/></svg></button>
+    <button class="key" id="zoom-fit" title="Show the whole office">Fit</button>
+  </div>
+  <button class="key" id="release" data-each="8" data-usd="0.5" data-most="8" data-doers="6" data-doer="0.75" title="Sends a real helper to each running agent on this PC and the other computers, 8 at most at once, those at work first. A helper reads what its agent is doing and looks for what would help it. Up to 6 more then do the jobs that were found, each in its own copy of the project. A helper that looks uses up to about $0.50 of your Claude plan, one that does a job up to about $0.75"><span>Release the swarm</span><small>8 more, up to about $8.50</small></button>
+</main>
+<aside aria-label="Staff">
+  <header>
+    <h1>Bullpen</h1>
+    <p id="summary"><span id="busy"></span> <span id="total">Opening the office</span></p>
+    <button class="key" id="open-acting" title="This page can only look. This opens one in a new tab that can also talk to agents" hidden>Open the page that can act</button>
+    <button id="need" title="Go to the next one who needs you" hidden><b></b><span></span></button>
+    <div id="desk">
+      <button class="key" id="ask-manager">Ask the manager</button>
+      <button class="tool" id="loudspeaker" title="Write to every agent at once"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M7 0h2v1h-2zM5 1h4v1h-4zM0 2h9v1h-9zM0 3h9v1h-9zM0 4h9v1h-9zM5 5h4v1h-4zM1 6h2v1h-2zM7 6h2v1h-2zM1 7h2v1h-2z"/></svg>Loudspeaker</button>
+      <button class="tool" id="meeting" title="Let agents talk something over"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 1h2v1h-2zM6 1h2v1h-2zM1 2h2v1h-2zM6 2h2v1h-2zM0 4h9v1h-9zM0 5h9v1h-9zM1 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1z"/></svg>Meeting</button>
+      <button class="tool" id="council" title="Let several models answer and vote"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M3 0h3v1h-3zM1 1h7v1h-7zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM0 7h9v1h-9z"/></svg>Council</button>
+      <button class="tool" id="new-project" title="Hire a team of agents for one project"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v1h-4zM0 1h9v1h-9zM0 2h9v1h-9zM0 3h4v1h-4zM5 3h4v1h-4zM0 4h4v1h-4zM5 4h4v1h-4zM0 5h2v1h-2zM7 5h2v1h-2zM0 6h4v1h-4zM5 6h4v1h-4zM0 7h4v1h-4zM5 7h4v1h-4zM0 8h9v1h-9z"/></svg>New project</button>
+      <button class="tool" id="wall-key" title="The last lines of everybody at once, on a wall of small screens"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v1h-4zM5 0h4v1h-4zM0 1h1v2h-1zM3 1h1v2h-1zM5 1h1v2h-1zM8 1h1v2h-1zM0 3h4v1h-4zM5 3h4v1h-4zM0 5h4v1h-4zM5 5h4v1h-4zM0 6h1v2h-1zM3 6h1v2h-1zM5 6h1v2h-1zM8 6h1v2h-1zM0 8h4v1h-4zM5 8h4v1h-4z"/></svg>See all</button>
+      <button class="tool" id="graphs-key" title="What runs on this PC and the other computers, and how busy they are"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h9v1h-9zM0 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h9v1h-9zM3 6h3v1h-3zM2 7h5v1h-5z"/></svg>Computers</button>
+      <button class="tool" id="locals-key" title="Talk to every model on your own computers, or let several AIs talk something over"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM1 1h7v1h-7zM0 2h2v1h-2zM7 2h2v1h-2zM1 3h1v3h-1zM7 3h1v3h-1zM3 3h3v3h-3zM0 6h2v1h-2zM7 6h2v1h-2zM1 7h7v1h-7zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1z"/></svg>Local AIs</button>
+    </div>
+    <button class="tool" id="sound" aria-pressed="false" title="Play a sound when someone needs you"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M0 3h2v3h-2zM2 2h1v5h-1zM3 1h1v7h-1zM4 0h1v9h-1z"/><path class="waves" d="M6 3h1v3h-1zM7 1h1v1h-1zM8 2h1v5h-1zM7 7h1v1h-1z"/></svg><span>Sound off</span></button>
+    <button class="key" id="team-key" title="Who does what in the team" hidden></button>
+    <p id="desk-note" role="status" hidden></p>
+  </header>
+  <div id="list"></div>
+  <section id="brain" aria-label="Brain" hidden></section>
+  <p id="demo">Demo with made-up staff. The real one runs on your PC.</p>
+  <div id="foot">
+    <div id="problem" role="alert" hidden><details><summary></summary><p></p></details></div>
+    <div id="shelf">
+      <details id="finds" name="shelf"><summary>Reports<b hidden></b></summary><div><div id="finds-top"><div id="told"><p id="released" role="status"></p><button class="key" id="told-close">Close</button></div></div><h2></h2><div id="reports"></div><button class="key" id="crew" hidden>Give them a task, or pass on a report</button></div></details>
+      <details id="memories" name="shelf"><summary>Memories</summary><div></div></details>
+      <details id="usage" name="shelf"><summary>Usage</summary><div><div id="gpu" hidden><span id="gpu-use"></span><span id="cells" aria-hidden="true"></span><span id="gpu-memory"></span></div><div></div></div></details>
+      <details id="phone" name="shelf" hidden><summary>Phone</summary><div></div></details>
+    </div>
+  </div>
+  <div id="filed" class="unseen" role="status"></div>
+  <div id="news" class="unseen" role="status"></div>
+</aside>
+<dialog id="history" aria-labelledby="history-title"></dialog>
+<dialog id="graphs" aria-labelledby="graphs-title"></dialog>
+<dialog id="locals" aria-labelledby="locals-title"></dialog>
+<script src="./staff.js"></script>
+<script src="./desk.js"></script>
+<script type="module" src="./office.js"></script>
+</body>
+</html>

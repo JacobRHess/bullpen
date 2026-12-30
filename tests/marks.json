@@ -1,0 +1,34 @@
+[
+ [
+  "Pass **kwargs to it, 2**10 is 1024",
+  "Pass **kwargs to it, 2**10 is 1024"
+ ],
+ [
+  "Match src/**/*.py and not **/node_modules/**",
+  "Match src/**/*.py and not **/node_modules/**"
+ ],
+ [
+  "f(*args, **kwargs) or g(**a, **b)",
+  "f(*args, **kwargs) or g(**a, **b)"
+ ],
+ [
+  "**Fix** `total.js`, see [the notes](http://x/y)",
+  "Fix total.js, see the notes"
+ ],
+ [
+  "**Fix `a**b` now:** then `**kw`",
+  "Fix a**b now: then **kw"
+ ],
+ [
+  "**The clock** and **the café**",
+  "The clock and the café"
+ ],
+ [
+  "one ` alone",
+  "one ` alone"
+ ],
+ [
+  "``a ` b`` here",
+  "a ` b here"
+ ]
+]

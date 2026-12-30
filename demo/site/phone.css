@@ -1,0 +1,20 @@
+/* An open agent fills a phone, like any other chat. The office keeps its size behind it, because it may not zoom. */
+@media (max-width: 800px) {
+  body.thinking:not(.mapping) main { position: absolute; width: 100%; height: 42%; visibility: hidden; }
+  .who { padding: 5px 8px 5px 6px; }
+  /* Two lines of a name say more than the time since its last step. */
+  .about dl { align-items: center; }
+  .names h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 21px; white-space: normal; overflow-wrap: anywhere; }
+  .names p { margin-top: 1px; }
+  .names .since { display: none; }
+  .mind { display: none; }
+  .tabs { padding: 0 8px; }
+  .tab, .needs { min-height: 44px; }
+  .tab { padding-inline: 10px; }
+  .talk-you, .talk-it { max-width: 94%; }
+  .talk-act, .talk-did, .tools .key, .view summary, .about dd button { min-height: 44px; }
+  .talk-form textarea::placeholder { white-space: nowrap; }
+  body.thinking #meeting-strip span { -webkit-line-clamp: 1; line-clamp: 1; }
+}
+/* The other buttons in that corner stay free, however long the words on this one are. */
+@container (max-width: 470px) { #release small { font-size: 17px; } #release { grid-template-columns: minmax(0, 1fr); padding-inline: 6px; max-width: calc(100% - 168px); } #release canvas { display: none; } }
